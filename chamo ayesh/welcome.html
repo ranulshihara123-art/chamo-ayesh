@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Anniversary, Ayeshhh</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #1a0308;
+            --bg-gradient: radial-gradient(circle at center, #5c0a1e 0%, #24040c 60%, #120105 100%);
+            --accent-pink: #ff7597;
+            --accent-glow: rgba(255, 117, 151, 0.5);
+            --text-main: #fff0f3;
+            --text-muted: #f4acb7;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: var(--bg-dark);
+            background-image: var(--bg-gradient);
+            color: var(--text-main);
+            font-family: 'Montserrat', sans-serif;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        /* Ambient Background Canvas */
+        #heartsCanvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* Main Container */
+        .container {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            padding: 2rem;
+            max-width: 650px;
+            width: 90%;
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .subtitle {
+            font-size: 0.9rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--accent-pink);
+            margin-bottom: 1rem;
+            opacity: 0;
+            animation: fadeUp 1s ease forwards 0.3s;
+        }
+
+        h1 {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(2.5rem, 6vw, 4.2rem);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            text-shadow: 0 4px 25px rgba(0, 0, 0, 0.7);
+            opacity: 0;
+            animation: fadeUp 1s ease forwards 0.6s;
+        }
+
+        p.intro-text {
+            font-size: 1.1rem;
+            font-weight: 300;
+            color: var(--text-muted);
+            line-height: 1.6;
+            margin-bottom: 2.5rem;
+            opacity: 0;
+            animation: fadeUp 1s ease forwards 0.9s;
+        }
+
+        /* Interactive Button */
+        .open-btn {
+            display: inline-block;
+            background: transparent;
+            color: var(--accent-pink);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-decoration: none;
+            padding: 1rem 2.5rem;
+            border: 1px solid var(--accent-pink);
+            border-radius: 50px;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            box-shadow: 0 0 15px rgba(255, 117, 151, 0.2);
+            opacity: 0;
+            animation: fadeUp 1s ease forwards 1.2s;
+        }
+
+        .open-btn:hover {
+            background: var(--accent-pink);
+            color: #1a0308;
+            box-shadow: 0 0 30px var(--accent-glow);
+            transform: translateY(-2px);
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="heartsCanvas"></canvas>
+
+    <!-- Initial Landing View -->
+    <div class="container" id="landing">
+        <div class="subtitle">December 4 • A Special Day! We spend lovely 5 years together...</div>
+        <h1>Happy Anniversary, <span style="color: var(--accent-pink);">For US</span></h1>
+        <p class="intro-text">Before the day gets busy, take a moment to step inside something made just for you.</p>
+        <a href="letter.html" class="open-btn" id="revealBtn">Open Your Wish</a>
+    </div>
+
+    <script>
+        // Smooth transition & heart burst before loading letter.html
+        const revealBtn = document.getElementById('revealBtn');
+        const landing = document.getElementById('landing');
+
+        revealBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            burstHearts();
+            landing.style.opacity = '0';
+            landing.style.transform = 'translateY(-20px)';
+
+            setTimeout(() => {
+                window.location.href = 'letter.html';
+            }, 600);
+        });
+
+        // Floating Pink Hearts Canvas
+        const canvas = document.getElementById('heartsCanvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        let heartsArray = [];
+        const heartColors = ['#ff4d6d', '#ff758f', '#ff8fa3', '#ffb3c1', '#ffccd5'];
+
+        class Heart {
+            constructor(x, y, speedMultiplier = 1) {
+                this.x = x || Math.random() * canvas.width;
+                this.y = y || Math.random() * canvas.height;
+                this.size = Math.random() * 14 + 8;
+                this.speedX = (Math.random() * 1 - 0.5) * speedMultiplier;
+                this.speedY = (Math.random() * -1.2 - 0.3) * speedMultiplier;
+                this.opacity = Math.random() * 0.6 + 0.25;
+                this.color = heartColors[Math.floor(Math.random() * heartColors.length)];
+                this.sway = Math.random() * 0.03;
+                this.swayOffset = Math.random() * Math.PI * 2;
+            }
+
+            update() {
+                this.swayOffset += this.sway;
+                this.x += this.speedX + Math.sin(this.swayOffset) * 0.4;
+                this.y += this.speedY;
+
+                if (this.y < -30) {
+                    this.y = canvas.height + 20;
+                    this.x = Math.random() * canvas.width;
+                }
+            }
+
+            draw() {
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.globalAlpha = this.opacity;
+                ctx.fillStyle = this.color;
+
+                const s = this.size;
+                ctx.beginPath();
+                ctx.moveTo(0, s * 0.3);
+                ctx.bezierCurveTo(0, 0, -s * 0.5, 0, -s * 0.5, s * 0.3);
+                ctx.bezierCurveTo(-s * 0.5, s * 0.6, 0, s * 0.85, 0, s);
+                ctx.bezierCurveTo(0, s * 0.85, s * 0.5, s * 0.6, s * 0.5, s * 0.3);
+                ctx.bezierCurveTo(s * 0.5, 0, 0, 0, 0, s * 0.3);
+                ctx.closePath();
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        function initHearts() {
+            heartsArray = [];
+            for (let i = 0; i < 45; i++) {
+                heartsArray.push(new Heart());
+            }
+        }
+
+        function burstHearts() {
+            for (let i = 0; i < 35; i++) {
+                heartsArray.push(new Heart(canvas.width / 2, canvas.height / 2, 2.8));
+            }
+        }
+
+        function animateHearts() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let i = 0; i < heartsArray.length; i++) {
+                heartsArray[i].update();
+                heartsArray[i].draw();
+            }
+            requestAnimationFrame(animateHearts);
+        }
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            initHearts();
+        });
+
+        initHearts();
+        animateHearts();
+    </script>
+</body>
+</html>

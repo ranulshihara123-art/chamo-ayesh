@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Letter For Ayesh</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #1a0308;
+            --bg-gradient: radial-gradient(circle at center, #5c0a1e 0%, #24040c 60%, #120105 100%);
+            --accent-pink: #ff7597;
+            --accent-soft: #ffb3c1;
+            --accent-glow: rgba(255, 117, 151, 0.45);
+            --text-main: #fff0f3;
+            --text-muted: #f4acb7;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: var(--bg-dark);
+            background-image: var(--bg-gradient);
+            background-attachment: fixed;
+            color: var(--text-main);
+            font-family: 'Montserrat', sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 3rem 1.5rem;
+            position: relative;
+        }
+
+        /* Ambient Background Canvas */
+        #heartsCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* Letter Paper Card */
+        .letter-wrapper {
+            position: relative;
+            z-index: 2;
+            max-width: 720px;
+            width: 100%;
+            background: rgba(38, 5, 14, 0.82);
+            backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 117, 151, 0.3);
+            border-radius: 20px;
+            padding: 4rem 3.5rem;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.8), 0 0 40px rgba(255, 117, 151, 0.1);
+            animation: cardEntrance 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* Header Section */
+        .letter-header {
+            text-align: center;
+            border-bottom: 1px solid rgba(255, 117, 151, 0.25);
+            padding-bottom: 2rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .date-tag {
+            font-size: 0.8rem;
+            letter-spacing: 3.5px;
+            text-transform: uppercase;
+            color: var(--accent-pink);
+            margin-bottom: 0.75rem;
+        }
+
+        .letter-header h1 {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(2rem, 5vw, 3rem);
+            font-weight: 800;
+            color: var(--text-main);
+            letter-spacing: 1px;
+        }
+
+        /* Letter Body Typography */
+        .letter-body {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.35rem;
+            line-height: 1.9;
+            color: #ffe5ec;
+        }
+
+        .salutation {
+            font-family: 'Cinzel', serif;
+            font-size: 1.5rem;
+            color: var(--accent-pink);
+            margin-bottom: 1.5rem;
+            opacity: 0;
+            animation: fadeUp 0.9s ease forwards 0.4s;
+        }
+
+        .letter-body p {
+            margin-bottom: 1.6rem;
+            opacity: 0;
+        }
+
+        .p1 { animation: fadeUp 0.9s ease forwards 0.7s; }
+        .p2 { animation: fadeUp 0.9s ease forwards 1.0s; }
+        .p3 { animation: fadeUp 0.9s ease forwards 1.3s; }
+        .p4 { animation: fadeUp 0.9s ease forwards 1.6s; }
+
+        .highlight {
+            color: var(--accent-soft);
+            font-style: italic;
+            font-weight: 600;
+        }
+
+        /* Signature Block */
+        .signature-block {
+            margin-top: 3rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 117, 151, 0.2);
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            opacity: 0;
+            animation: fadeUp 0.9s ease forwards 1.9s;
+        }
+
+        .sign-off {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.3rem;
+            font-style: italic;
+            color: var(--text-muted);
+        }
+
+        .sender-name {
+            font-family: 'Cinzel', serif;
+            font-size: 1.6rem;
+            font-weight: 600;
+            color: var(--accent-pink);
+            margin-top: 0.3rem;
+        }
+
+        /* Navigation & Heart Shower Button */
+        .actions {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--accent-pink);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            padding: 0.75rem 1.5rem;
+            border: 1px solid var(--accent-pink);
+            border-radius: 50px;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-outline:hover {
+            background: var(--accent-pink);
+            color: #1a0308;
+            box-shadow: 0 0 20px var(--accent-glow);
+        }
+
+        @keyframes cardEntrance {
+            from {
+                opacity: 0;
+                transform: translateY(30px) scale(0.98);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Mobile Adjustments */
+        @media (max-width: 600px) {
+            .letter-wrapper {
+                padding: 2.5rem 1.75rem;
+            }
+            .letter-body {
+                font-size: 1.2rem;
+            }
+            .signature-block {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="heartsCanvas"></canvas>
+
+    <main class="letter-wrapper">
+        <header class="letter-header">
+            <div class="date-tag">December 4 • Forever & Always</div>
+            <h1>For My Favorite Person</h1>
+        </header>
+
+        <article class="letter-body">
+            <div class="salutation">Dearest Ayesh,</div>
+
+            <p class="p1">
+                Happy Anniversary, my love. Looking back at everything we have shared since our story began, I still catch myself smiling at how effortlessly you became the best part of every single day. What started as simple moments together has grown into something I cherish more than words could ever fully capture.
+            </p>
+
+            <p class="p2">
+                Thank you for being my peace when life gets loud, my biggest supporter when I chase new dreams, and the person who knows how to make me laugh even on the hardest days. <span class="highlight">With you, even the most ordinary afternoons feel like memories worth keeping forever.</span>
+            </p>
+
+            <p class="p3">
+                I love the way you care, the warmth you bring into my world, and the quiet understanding we share without even needing to speak. Every step forward feels brighter simply because I get to walk it beside you.
+            </p>
+
+            <p class="p4">
+                Here is to all the inside jokes, late-night talks, unexpected adventures, and quiet moments still waiting for us ahead. No matter where life takes us, my favorite place will always be right next to you.
+            </p>
+        </article>
+
+        <footer class="signature-block">
+            <div>
+                <div class="sign-off">Forever yours,</div>
+                <div class="sender-name">Chamoo</div>
+            </div>
+
+            <div class="actions">
+                <button class="btn-outline" id="loveBurstBtn">Send Love ♥</button>
+                <a href="welcome.html" class="btn-outline">&larr; Back</a>
+            </div>
+        </footer>
+    </main>
+
+    <script>
+        // Floating Pink Hearts Canvas
+        const canvas = document.getElementById('heartsCanvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        let heartsArray = [];
+        const heartColors = ['#ff4d6d', '#ff758f', '#ff8fa3', '#ffb3c1', '#ffccd5'];
+
+        class Heart {
+            constructor(x, y, speedMultiplier = 1) {
+                this.x = x || Math.random() * canvas.width;
+                this.y = y || Math.random() * canvas.height;
+                this.size = Math.random() * 14 + 8;
+                this.speedX = (Math.random() * 1 - 0.5) * speedMultiplier;
+                this.speedY = (Math.random() * -1.1 - 0.3) * speedMultiplier;
+                this.opacity = Math.random() * 0.55 + 0.2;
+                this.color = heartColors[Math.floor(Math.random() * heartColors.length)];
+                this.sway = Math.random() * 0.03;
+                this.swayOffset = Math.random() * Math.PI * 2;
+            }
+
+            update() {
+                this.swayOffset += this.sway;
+                this.x += this.speedX + Math.sin(this.swayOffset) * 0.4;
+                this.y += this.speedY;
+
+                if (this.y < -30) {
+                    this.y = canvas.height + 20;
+                    this.x = Math.random() * canvas.width;
+                }
+            }
+
+            draw() {
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.globalAlpha = this.opacity;
+                ctx.fillStyle = this.color;
+
+                const s = this.size;
+                ctx.beginPath();
+                ctx.moveTo(0, s * 0.3);
+                ctx.bezierCurveTo(0, 0, -s * 0.5, 0, -s * 0.5, s * 0.3);
+                ctx.bezierCurveTo(-s * 0.5, s * 0.6, 0, s * 0.85, 0, s);
+                ctx.bezierCurveTo(0, s * 0.85, s * 0.5, s * 0.6, s * 0.5, s * 0.3);
+                ctx.bezierCurveTo(s * 0.5, 0, 0, 0, 0, s * 0.3);
+                ctx.closePath();
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        function initHearts() {
+            heartsArray = [];
+            for (let i = 0; i < 40; i++) {
+                heartsArray.push(new Heart());
+            }
+        }
+
+        function animateHearts() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let i = 0; i < heartsArray.length; i++) {
+                heartsArray[i].update();
+                heartsArray[i].draw();
+            }
+            requestAnimationFrame(animateHearts);
+        }
+
+        // Interactive Heart Shower Button
+        document.getElementById('loveBurstBtn').addEventListener('click', (e) => {
+            const rect = e.target.getBoundingClientRect();
+            const originX = rect.left + rect.width / 2;
+            const originY = rect.top;
+            for (let i = 0; i < 25; i++) {
+                heartsArray.push(new Heart(originX, originY, 2.2));
+            }
+        });
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            initHearts();
+        });
+
+        initHearts();
+        animateHearts();
+    </script>
+</body>
+</html>
